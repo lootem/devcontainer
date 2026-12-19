@@ -98,7 +98,7 @@ RUN --mount=type=bind,source=.devcontainer/dependencies.lock.json,target=/tmp/de
 # -- Claude Code
 ARG CLAUDECODE=false
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VER=2.1.345
+ARG CLAUDE_VER=2.1.346
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     if [ "$CLAUDECODE" = "true" ]; then \
     install -d -m 0755 /etc/apt/keyrings && \
@@ -125,7 +125,7 @@ USER root
 # -- Codex CLI
 ARG CODEX=false
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.*)$
-ARG CODEX_VER=0.177.1
+ARG CODEX_VER=0.177.3
 
 RUN if [ "$CODEX" = "true" ]; then \
     ARCH="$(uname -m)" && \
@@ -202,7 +202,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 # -- Node.js
 ARG NODEJS=false
 # renovate: datasource=github-releases depName=nvm-sh/nvm
-ARG NVM_URL=https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh
+ARG NVM_URL=https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh
 # renovate: datasource=node-version depName=node
 ARG NODE_VER=24
 # renovate: datasource=github-releases depName=oven-sh/bun
