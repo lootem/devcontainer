@@ -125,7 +125,7 @@ USER root
 # -- Codex CLI
 ARG CODEX=false
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.*)$
-ARG CODEX_VER=0.177.3
+ARG CODEX_VER=0.177.4
 
 RUN if [ "$CODEX" = "true" ]; then \
     ARCH="$(uname -m)" && \
