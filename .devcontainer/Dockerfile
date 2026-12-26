@@ -98,7 +98,7 @@ RUN --mount=type=bind,source=.devcontainer/dependencies.lock.json,target=/tmp/de
 # -- Claude Code
 ARG CLAUDECODE=false
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VER=2.1.352
+ARG CLAUDE_VER=2.1.353
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     if [ "$CLAUDECODE" = "true" ]; then \
     install -d -m 0755 /etc/apt/keyrings && \
@@ -162,7 +162,7 @@ ARG GO_VER=1.27.5
 # renovate: datasource=go depName=golang.org/x/tools/gopls
 ARG GOPLS_VER=0.25.0
 # renovate: datasource=go depName=github.com/go-delve/delve
-ARG DLV_VER=1.27.2
+ARG DLV_VER=1.28.0
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     if [ "$GOLANG" = "true" ]; then \
@@ -306,7 +306,7 @@ RUN if [ "$AZPWSH" = "true" ]; then \
 # -- AWS CLI
 ARG AWSCLI=false
 # renovate: datasource=github-tags depName=aws/aws-cli
-ARG AWS_VER=2.44.3
+ARG AWS_VER=2.44.5
 
 RUN --mount=type=bind,source=.devcontainer/awscli.pub,target=/tmp/awscli.pub \
     if [ "$AWSCLI" = "true" ]; then \
